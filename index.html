@@ -197,6 +197,36 @@
   .trust-item { text-align: center; }
   .trust-num { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--navy); }
   .trust-label { font-size: 0.78rem; color: var(--gray); }
+
+  .group-title{font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);margin:0 0 .8rem;padding-bottom:.4rem;border-bottom:1px solid #eee}
+  .group-title .opt{color:var(--gray);font-weight:400;text-transform:none;letter-spacing:0;margin-left:.4rem}
+  .pct{color:var(--navy);text-transform:none;letter-spacing:0;font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:-.4rem 0 1rem}
+  .chip{border:2px solid #e5e7eb;background:white;border-radius:2rem;padding:.35rem .9rem;font-size:.85rem;cursor:pointer;font-family:'DM Sans',sans-serif;color:var(--navy)}
+  .chip:hover{border-color:var(--gold)}
+  .err{color:var(--red);font-size:.9rem;margin-top:.8rem}
+  .true-cost{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem}
+  @media(max-width:640px){.true-cost{grid-template-columns:1fr}}
+  .tc-sub{font-size:.75rem;opacity:.75;margin-top:.4rem}
+  .note{background:var(--cream);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:1rem 1.2rem;font-size:.9rem;line-height:1.6;margin-bottom:1.5rem}
+  .note a{color:var(--navy);font-weight:600}
+  .faster{border:2px solid var(--gold);border-radius:14px;padding:1.3rem;margin-bottom:1.5rem}
+  .faster h3{font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:1rem}
+  .faster-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-bottom:1rem}
+  @media(max-width:640px){.faster-stats{grid-template-columns:1fr}}
+  .fs{background:var(--light-gray);border-radius:10px;padding:.9rem;text-align:center}
+  .fs small{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--gray);margin-bottom:.3rem}
+  .fs b{font-family:'Playfair Display',serif;font-size:1.3rem}
+  .fs b.good{color:var(--green)}
+  canvas#balChart{width:100%;height:180px;display:block}
+  .chart-key{display:flex;gap:1.2rem;font-size:.8rem;color:var(--gray);margin-top:.5rem;flex-wrap:wrap}
+  .chart-key i{display:inline-block;width:14px;height:3px;margin-right:.4rem;vertical-align:middle}
+  .explain{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+  @media(max-width:760px){.explain{grid-template-columns:1fr}}
+  .explain div{background:white;border-radius:14px;padding:1.4rem;box-shadow:0 4px 20px rgba(0,0,0,.07)}
+  .explain h3{font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:.5rem}
+  .explain p{font-size:.88rem;color:var(--gray);line-height:1.6;margin-bottom:.7rem}
+  .explain a{font-size:.85rem;color:var(--gold);font-weight:600;text-decoration:none}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2FXHKFQLC2"></script>
@@ -242,85 +272,53 @@
       <div class="tab-panel active" id="tab-payment">
         <div class="calc-grid">
           <div>
-            <div class="input-group">
-              <label>Home Price</label>
-              <div class="input-wrap"><span class="input-prefix">$</span><input type="number" id="homePrice" value="350000" min="0"/></div>
-            </div>
-            <div class="input-group">
-              <label>Down Payment</label>
-              <div class="input-wrap"><span class="input-prefix">$</span><input type="number" id="downPayment" value="70000" min="0"/></div>
-            </div>
-            <div class="input-group">
-              <label>Loan Term</label>
-              <div class="input-wrap no-prefix">
-                <select id="loanTerm">
-                  <option value="30">30 Years</option>
-                  <option value="20">20 Years</option>
-                  <option value="15">15 Years</option>
-                  <option value="10">10 Years</option>
-                </select>
-              </div>
-            </div>
+            <div class="group-title">Loan details</div>
+            <div class="input-group"><label>Home Price</label><div class="input-wrap"><span class="input-prefix">$</span><input type="number" id="homePrice" value="350000" min="0" oninput="updatePct()"/></div></div>
+            <div class="input-group"><label>Down Payment <span class="pct" id="downPct"></span></label><div class="input-wrap"><span class="input-prefix">$</span><input type="number" id="downPayment" value="35000" min="0" oninput="updatePct()"/></div></div>
+            <div class="input-group"><label>Loan Term</label><div class="input-wrap no-prefix"><select id="loanTerm"><option value="30">30 Years</option><option value="20">20 Years</option><option value="15">15 Years</option><option value="10">10 Years</option></select></div></div>
+            <div class="input-group"><label>Interest Rate</label><div class="input-wrap"><input type="number" id="rate" value="7.0" step="0.1" min="0" max="20" style="padding-left:1rem"/><span class="input-suffix">%</span></div></div>
           </div>
           <div>
-            <div class="input-group">
-              <label>Interest Rate</label>
-              <div class="input-wrap"><input type="number" id="rate" value="7.0" step="0.1" min="0" max="20" style="padding-left:1rem"/><span class="input-suffix">%</span></div>
-            </div>
-            <div class="input-group">
-              <label>Property Tax (Annual)</label>
-              <div class="input-wrap"><span class="input-prefix">$</span><input type="number" id="propTax" value="4200"/></div>
-            </div>
-            <div class="input-group">
-              <label>Home Insurance (Annual)</label>
-              <div class="input-wrap"><span class="input-prefix">$</span><input type="number" id="insurance" value="1200"/></div>
-            </div>
+            <div class="group-title">Ongoing costs</div>
+            <div class="input-group"><label>Property Tax (per year)</label><div class="input-wrap"><span class="input-prefix">$</span><input type="number" id="propTax" value="4200" min="0"/></div></div>
+            <div class="input-group"><label>Home Insurance (per year)</label><div class="input-wrap"><span class="input-prefix">$</span><input type="number" id="insurance" value="1200" min="0"/></div></div>
+            <div class="input-group"><label>HOA Dues (per month)</label><div class="input-wrap"><span class="input-prefix">$</span><input type="number" id="hoa" value="0" min="0"/></div></div>
+            <div class="input-group"><label>PMI Rate (if under 20% down)</label><div class="input-wrap"><input type="number" id="pmiRate" value="0.8" step="0.1" min="0" style="padding-left:1rem"/><span class="input-suffix">%/yr</span></div></div>
+            <div class="input-group"><label>Maintenance (% of home value per year)</label><div class="input-wrap"><input type="number" id="maint" value="1" step="0.1" min="0" style="padding-left:1rem"/><span class="input-suffix">%</span></div></div>
           </div>
         </div>
-        <button class="calc-btn" onclick="calculate()">Calculate My Payment →</button>
+        <div class="group-title" style="margin-top:.5rem">Pay it off faster <span class="opt">optional</span></div>
+        <div class="input-group"><label>Extra Payment Per Month</label><div class="input-wrap"><span class="input-prefix">$</span><input type="number" id="extra" value="200" min="0"/></div></div>
+        <div class="chips">
+          <button class="chip" onclick="setExtra(0)">None</button><button class="chip" onclick="setExtra(100)">+$100</button><button class="chip" onclick="setExtra(250)">+$250</button><button class="chip" onclick="setExtra(500)">+$500</button><button class="chip" onclick="setExtra(1000)">+$1,000</button>
+        </div>
+        <button class="calc-btn" onclick="calculate()">Calculate My True Cost →</button>
+        <div class="err" id="calcErr"></div>
 
         <div class="results" id="results">
-          <div class="results-grid">
-            <div class="result-box highlight">
-              <div class="result-label">Monthly Payment</div>
-              <div class="result-value" id="monthlyPayment">–</div>
-            </div>
-            <div class="result-box">
-              <div class="result-label">Principal & Interest</div>
-              <div class="result-value" id="piPayment">–</div>
-            </div>
-            <div class="result-box">
-              <div class="result-label">Total Interest Paid</div>
-              <div class="result-value" id="totalInterest">–</div>
-            </div>
+          <div class="true-cost">
+            <div class="result-box"><div class="result-label">Bank Payment</div><div class="result-value" id="lenderPay">–</div><div class="tc-sub">Principal, interest, tax, insurance, PMI &amp; HOA</div></div>
+            <div class="result-box highlight"><div class="result-label">True Monthly Cost</div><div class="result-value" id="truePay">–</div><div class="tc-sub">Bank payment + maintenance set-aside</div></div>
           </div>
-
           <div class="chart-section">
-            <div class="pie-container"><canvas id="pieChart" width="200" height="200"></canvas></div>
-            <div class="legend">
-              <div class="legend-item">
-                <div class="legend-dot" style="background:#0d1b2a"></div>
-                <div class="legend-text">Principal<strong id="legendPrincipal">–</strong></div>
-              </div>
-              <div class="legend-item">
-                <div class="legend-dot" style="background:#c9a84c"></div>
-                <div class="legend-text">Total Interest<strong id="legendInterest">–</strong></div>
-              </div>
-              <div class="legend-item">
-                <div class="legend-dot" style="background:#e8c97a"></div>
-                <div class="legend-text">Tax &amp; Insurance<strong id="legendOther">–</strong></div>
-              </div>
-            </div>
+            <div class="pie-container"><canvas id="pieChart" style="width:200px;height:200px"></canvas></div>
+            <div class="legend" id="legendList"></div>
           </div>
-
+          <div class="note" id="pmiNote"></div>
+          <div class="faster" id="fasterCard">
+            <h3>What an extra payment does</h3>
+            <div id="fasterStats"></div>
+            <canvas id="balChart"></canvas>
+            <div class="chart-key"><span><i style="background:#9ca3af"></i>Regular payments</span><span><i style="background:#c9a84c"></i>With extra payments</span></div>
+          </div>
+          <div class="results-grid">
+            <div class="result-box"><div class="result-label">Total Interest</div><div class="result-value" id="totalInterest">–</div></div>
+            <div class="result-box"><div class="result-label">Total Principal + Interest</div><div class="result-value" id="totalPI">–</div></div>
+            <div class="result-box"><div class="result-label">Total PMI Paid</div><div class="result-value" id="totalPMI">–</div></div>
+          </div>
           <div class="amort-section">
             <button class="amort-toggle" onclick="toggleAmort()">📋 Show Full Amortization Schedule</button>
-            <div class="amort-table-wrap" id="amortTable">
-              <table>
-                <thead><tr><th>Year</th><th>Principal</th><th>Interest</th><th>Balance</th></tr></thead>
-                <tbody id="amortBody"></tbody>
-              </table>
-            </div>
+            <div class="amort-table-wrap" id="amortTable"><table><thead><tr><th>Year</th><th>Principal</th><th>Interest</th><th>Balance</th></tr></thead><tbody id="amortBody"></tbody></table></div>
           </div>
         </div>
       </div>
@@ -399,9 +397,9 @@
 
 <div class="trust-bar">
   <div class="trust-inner">
-    <div class="trust-item"><div class="trust-num">500K+</div><div class="trust-label">Calculations Done</div></div>
-    <div class="trust-item"><div class="trust-num">100%</div><div class="trust-label">Free, No Sign-Up</div></div>
     <div class="trust-item"><div class="trust-num">3</div><div class="trust-label">Calculators In One</div></div>
+    <div class="trust-item"><div class="trust-num">$0</div><div class="trust-label">Free, No Sign-Up</div></div>
+    <div class="trust-item"><div class="trust-num">100%</div><div class="trust-label">Runs In Your Browser</div></div>
     <div class="trust-item"><div class="trust-num">30yr</div><div class="trust-label">Amortization Tables</div></div>
   </div>
 </div>
@@ -409,6 +407,17 @@
 <!-- AD SLOT -->
 <div class="section" style="padding-bottom:0">
   <div class="ad-slot">📢 Advertisement — Google AdSense Ad Unit Goes Here</div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="section" style="padding-bottom:0">
+  <h2 class="section-title">What Your Results Mean</h2>
+  <p class="section-sub">Most calculators stop at the bank payment. Here's what ours adds, and why it matters.</p>
+  <div class="explain">
+    <div><h3>Bank payment vs. true cost</h3><p>Your bank payment covers principal, interest, taxes, insurance, PMI and HOA. Homes also need upkeep. A common rule of thumb is to set aside about 1% of the home's value each year, which we add to show the true monthly cost.</p><a href="article-hidden-costs.html">Hidden costs of buying →</a></div>
+    <div><h3>PMI, estimated for you</h3><p>With under 20% down, lenders usually require private mortgage insurance, often 0.5% to 1.5% of the loan per year. We estimate it and show roughly when it drops off. Your actual rate depends on your lender and credit.</p><a href="article-pmi.html">How PMI works →</a></div>
+    <div><h3>Extra payments</h3><p>Extra money goes straight to principal, so you owe less interest every month after. Try the buttons to see the time and interest you could save, and compare the two balance lines.</p><a href="article-refinance.html">Refinancing guide →</a></div>
+  </div>
 </div>
 
 <!-- ARTICLES -->
@@ -514,84 +523,82 @@ function calcMonthly(principal, annualRate, months){
   return principal * r * Math.pow(1+r,months) / (Math.pow(1+r,months)-1);
 }
 
-function calculate(){
-  const price=+document.getElementById('homePrice').value;
-  const down=+document.getElementById('downPayment').value;
-  const term=+document.getElementById('loanTerm').value;
-  const rate=+document.getElementById('rate').value;
-  const tax=+document.getElementById('propTax').value;
-  const ins=+document.getElementById('insurance').value;
+const $=id=>document.getElementById(id), num=id=>parseFloat($(id).value)||0;
+const dur=m=>{const y=Math.floor(m/12),o=m%12;return ((y?y+' yr'+(y>1?'s':''):'')+(y&&o?' ':'')+(o?o+' mo':''))||'0 mo';};
 
-  const principal=price-down;
-  const months=term*12;
-  const pi=calcMonthly(principal,rate,months);
-  const monthly=pi+(tax+ins)/12;
+function updatePct(){const p=num('homePrice'),d=num('downPayment');$('downPct').textContent=p>0?'('+(d/p*100).toFixed(1)+'%)':'';}
+function setExtra(v){$('extra').value=v;calculate();}
 
-  document.getElementById('monthlyPayment').textContent=fmt(monthly);
-  document.getElementById('piPayment').textContent=fmt(pi);
-  const totalInterest=pi*months-principal;
-  document.getElementById('totalInterest').textContent=fmt(totalInterest);
-
-  document.getElementById('legendPrincipal').textContent=fmt(principal);
-  document.getElementById('legendInterest').textContent=fmt(totalInterest);
-  document.getElementById('legendOther').textContent=fmt((tax+ins)*term);
-
-  drawPie(principal, totalInterest, (tax+ins)*term);
-  buildAmort(principal, rate, months);
-  document.getElementById('results').classList.add('show');
-}
-
-function drawPie(p,i,o){
-  const canvas=document.getElementById('pieChart');
-  const ctx=canvas.getContext('2d');
-  const total=p+i+o;
-  const slices=[
-    {val:p,color:'#0d1b2a'},
-    {val:i,color:'#c9a84c'},
-    {val:o,color:'#e8c97a'},
-  ];
-  ctx.clearRect(0,0,200,200);
-  let start=-Math.PI/2;
-  slices.forEach(s=>{
-    const angle=(s.val/total)*Math.PI*2;
-    ctx.beginPath();
-    ctx.moveTo(100,100);
-    ctx.arc(100,100,90,start,start+angle);
-    ctx.fillStyle=s.color;
-    ctx.fill();
-    start+=angle;
-  });
-  ctx.beginPath();
-  ctx.arc(100,100,50,0,Math.PI*2);
-  ctx.fillStyle='white';
-  ctx.fill();
-}
-
-function buildAmort(principal, annualRate, months){
-  const r=annualRate/100/12;
-  const pmt=calcMonthly(principal,annualRate,months);
-  let balance=principal;
-  const tbody=document.getElementById('amortBody');
-  tbody.innerHTML='';
-  const years=months/12;
-  for(let yr=1;yr<=years;yr++){
-    let yearInt=0, yearPrin=0;
-    for(let m=0;m<12;m++){
-      const intPmt=balance*r;
-      const prinPmt=pmt-intPmt;
-      yearInt+=intPmt; yearPrin+=prinPmt; balance-=prinPmt;
-    }
-    const tr=document.createElement('tr');
-    tr.innerHTML=`<td>Year ${yr}</td><td>${fmt(yearPrin)}</td><td>${fmt(yearInt)}</td><td>${fmt(Math.max(0,balance))}</td>`;
-    tbody.appendChild(tr);
+// Month-by-month loan simulation. PMI is charged while balance is above 80% of the home price.
+function simulate(P,rate,n,extra,price,usePMI){
+  const r=rate/1200, pmt=r?P*r/(1-Math.pow(1+r,-n)):P/n;
+  let bal=P,m=0,int=0,pmiM=0,yp=0,yi=0; const rows=[],bals=[P];
+  while(bal>0.005 && m<n+12){
+    const i=bal*r, p=Math.min(pmt-i+extra,bal);
+    if(usePMI && bal>0.8*price) pmiM++;
+    bal-=p; int+=i; yp+=p; yi+=i; m++;
+    if(m%12===0||bal<=0.005){const b=Math.max(bal,0);rows.push({y:Math.ceil(m/12),p:yp,i:yi,b});bals.push(b);yp=yi=0;}
   }
+  return {pmt,m,int,pmiM,rows,bals};
+}
+
+function calculate(){
+  const price=num('homePrice'),down=num('downPayment'),term=+$('loanTerm').value,rate=num('rate'),
+        tax=num('propTax'),ins=num('insurance'),hoa=num('hoa'),pmiRate=num('pmiRate'),
+        maintPct=num('maint'),extra=Math.max(0,num('extra')),P=price-down;
+  updatePct();
+  if(price<=0||P<=0||rate<0){$('calcErr').textContent='Your down payment needs to be less than the home price.';$('results').classList.remove('show');return;}
+  $('calcErr').textContent='';
+  const n=term*12, needsPMI=down/price<0.2;
+  const base=simulate(P,rate,n,0,price,needsPMI), fast=simulate(P,rate,n,extra,price,needsPMI);
+  const pmiMo=needsPMI?P*pmiRate/1200:0, taxMo=tax/12, insMo=ins/12, maintMo=price*maintPct/1200;
+  const lender=base.pmt+taxMo+insMo+pmiMo+hoa, real=lender+maintMo;
+
+  $('lenderPay').textContent=fmt(lender); $('truePay').textContent=fmt(real);
+  const items=[['Principal & interest',base.pmt,'#0d1b2a'],['Property tax',taxMo,'#c9a84c'],['Home insurance',insMo,'#e8c97a'],['PMI',pmiMo,'#b45309'],['HOA',hoa,'#5b7083'],['Maintenance',maintMo,'#9ca3af']].filter(x=>x[1]>0.5);
+  $('legendList').innerHTML=items.map(x=>`<div class="legend-item"><div class="legend-dot" style="background:${x[2]}"></div><div class="legend-text">${x[0]}<strong>${fmt(x[1])}/mo <span style="font-weight:400;font-size:.8rem;color:#6b7280">${Math.round(x[1]/real*100)}%</span></strong></div></div>`).join('');
+  drawDonut(items,real);
+
+  $('pmiNote').innerHTML=needsPMI
+    ? `<strong>PMI applies.</strong> You're putting down ${(down/price*100).toFixed(1)}%, under 20%, so we added about ${fmt(pmiMo)}/mo. On your regular schedule PMI falls off after about ${dur(base.pmiM)}${extra>0?`; with your extra payments, after about ${dur(fast.pmiM)}`:''}. The bank payment above includes it. <a href="article-pmi.html">How to avoid or remove PMI →</a>`
+    : `<strong>No PMI.</strong> With 20% or more down you skip private mortgage insurance. <a href="article-hidden-costs.html">See the other costs first-time buyers miss →</a>`;
+
+  if(extra>0){
+    $('fasterStats').innerHTML=`<div class="faster-stats"><div class="fs"><small>Paid off in</small><b>${dur(fast.m)}</b></div><div class="fs"><small>Time saved</small><b class="good">${dur(base.m-fast.m)}</b></div><div class="fs"><small>Interest saved</small><b class="good">${fmt(base.int-fast.int)}</b></div></div>`;
+  } else {
+    $('fasterStats').innerHTML=`<p style="font-size:.9rem;color:#6b7280;margin-bottom:1rem">Pick an extra monthly amount above to see how much time and interest you could save.</p>`;
+  }
+  drawBalance(base.bals,fast.bals,term,P);
+
+  $('totalInterest').textContent=fmt(fast.int); $('totalPI').textContent=fmt(P+fast.int); $('totalPMI').textContent=fmt(fast.pmiM*pmiMo);
+  $('amortBody').innerHTML=fast.rows.map(r=>`<tr><td>Year ${r.y}</td><td>${fmt(r.p)}</td><td>${fmt(r.i)}</td><td>${fmt(r.b)}</td></tr>`).join('');
+  $('results').classList.add('show');
+}
+
+function sizeCanvas(cv,w,h){const d=window.devicePixelRatio||1;cv.width=w*d;cv.height=h*d;const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return x;}
+
+function drawDonut(items,total){
+  const cv=$('pieChart'),ctx=sizeCanvas(cv,200,200);let a=-Math.PI/2;
+  items.forEach(x=>{const s=x[1]/total*Math.PI*2;ctx.beginPath();ctx.moveTo(100,100);ctx.arc(100,100,92,a,a+s);ctx.fillStyle=x[2];ctx.fill();a+=s;});
+  ctx.beginPath();ctx.arc(100,100,58,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();
+  ctx.fillStyle='#6b7280';ctx.font='11px DM Sans, sans-serif';ctx.textAlign='center';ctx.fillText('TRUE COST',100,92);
+  ctx.fillStyle='#0d1b2a';ctx.font='700 20px Playfair Display, serif';ctx.fillText(fmt(total),100,116);
+}
+
+function drawBalance(b0,b1,term,P){
+  const cv=$('balChart'),w=cv.clientWidth||320,h=180,ctx=sizeCanvas(cv,w,h),L=8,R=8,T=10,B=24;
+  const X=k=>L+(w-L-R)*k/term, Y=v=>T+(h-T-B)*(1-v/P);
+  ctx.strokeStyle='#eee';ctx.lineWidth=1;ctx.fillStyle='#9ca3af';ctx.font='11px DM Sans, sans-serif';ctx.textAlign='center';
+  for(let g=0;g<=3;g++){const y=Y(P*g/3);ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(w-R,y);ctx.stroke();}
+  const step=term>15?5:(term>10?5:2);
+  for(let k=0;k<=term;k+=step){ctx.fillText(k?'Yr '+k:'Start',Math.min(Math.max(X(k),18),w-18),h-6);}
+  [[b0,'#9ca3af'],[b1,'#c9a84c']].forEach(s=>{ctx.beginPath();ctx.strokeStyle=s[1];ctx.lineWidth=3;ctx.lineJoin='round';
+    for(let k=0;k<=term;k++){const v=s[0][k]!==undefined?s[0][k]:0;k?ctx.lineTo(X(k),Y(v)):ctx.moveTo(X(k),Y(v));}ctx.stroke();});
 }
 
 function toggleAmort(){
-  const t=document.getElementById('amortTable');
-  t.classList.toggle('show');
-  document.querySelector('.amort-toggle').textContent=
-    t.classList.contains('show')?'🔼 Hide Amortization Schedule':'📋 Show Full Amortization Schedule';
+  const t=$('amortTable');t.classList.toggle('show');
+  document.querySelector('.amort-toggle').textContent=t.classList.contains('show')?'🔼 Hide Amortization Schedule':'📋 Show Full Amortization Schedule';
 }
 
 function calcAfford(){
